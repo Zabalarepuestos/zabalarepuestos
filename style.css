@@ -3502,7 +3502,8 @@ body {
 
 .article-toc ol {
     margin: 0;
-    padding: 0 1rem 0.75rem 2.5rem;
+    padding: 0 1rem 0.75rem;
+    list-style: none;
     color: var(--text-muted);
 }
 
@@ -4038,5 +4039,106 @@ body {
         display: block;
         width: 100%;
         margin-top: 1.25rem;
+    }
+}
+
+/* Blog: filtro por marca */
+.blog-tools-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.blog-brand {
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    color-scheme: dark;
+    font: inherit;
+    font-size: 0.875rem;
+}
+
+.blog-brand:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+.blog-empty .btn {
+    display: inline-block;
+    margin-right: 0.75rem;
+}
+
+.blog-empty .btn-primary {
+    background: var(--primary-color);
+}
+
+/* Artículos: índice al costado y repuestos relacionados */
+.article-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+.article-toc a {
+    padding-left: 0.75rem;
+    border-left: 2px solid rgba(125, 211, 252, 0.2);
+}
+
+.article-toc a[aria-current] {
+    border-left-color: #38bdf8;
+    color: #7dd3fc;
+    font-weight: 600;
+}
+
+.article-cta .article-parts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+    font-size: 0.9rem;
+}
+
+.article-parts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.3rem 0.95rem;
+    border: 1px solid rgba(125, 211, 252, 0.45);
+    border-radius: 999px;
+    color: #dbeafe;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.article-parts a:hover {
+    border-color: #7dd3fc;
+    background: rgba(125, 211, 252, 0.12);
+}
+
+@media (min-width: 1340px) {
+    .article-body {
+        grid-template-columns: 220px 760px;
+        gap: 40px;
+        margin-left: -120px;
+    }
+
+    .article-body .article-toc {
+        position: sticky;
+        top: 104px;
+        align-self: start;
+        width: 100%;
+        max-height: calc(100vh - 210px);
+        overflow-y: auto;
+        font-size: 0.875rem;
+        line-height: 1.4;
+    }
+
+    .article-body .article-toc ol {
+        padding: 0 0.9rem 0.75rem;
     }
 }

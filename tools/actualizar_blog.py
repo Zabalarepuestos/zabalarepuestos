@@ -19,6 +19,23 @@ SITIO = "https://zabalarepuestos.net/"
 WHATSAPP = "5492645859764"
 VERSION_CSS = "16"
 PAGINAS = ["", "blog.html", "catalogo.html", "nosotros.html", "cotizar.html"]
+# Búsquedas del catálogo que se ofrecen al pie: (palabras en la nota, texto, búsqueda).
+MARCAS = [
+    (r"\b(mercedes|actros|atego|1114|1620)\b", "Mercedes-Benz", "Mercedes Benz"),
+    (r"\bscania\b", "Scania", "Scania"),
+    (r"\biveco\b", "Iveco", "Iveco"),
+    (r"\bford\b", "Ford", "Ford"),
+    (r"\b(volkswagen|constellation)\b", "Volkswagen", "Volkswagen"),
+]
+SISTEMAS = [
+    (r"\bembrague", "Embrague", "embrague"),
+    (r"\bfren(a|o|os)\b", "Frenos", "freno"),
+    (r"\b(recalienta|refrigerante|radiador)\b", "Refrigeración", "refrigeracion"),
+    (r"\bturbo\b", "Turbo", "turbo"),
+    (r"\bbaterias?\b", "Electricidad", "electricidad"),
+    (r"\b(caja|marchas)\b", "Transmisión", "transmision"),
+]
+TEMAS_DE_TALLER = {"mantenimiento", "taller", "guia"}
 VACIAS = set("""a al como con cual cuando de del desde donde el en entre era es esta este esto fue
 ha hasta la las lo los mas no o para pero por porque que se si sin sobre su sus un una uno y ya
 camion camiones 2026 historia argentina nuevo nueva dos tres cinco""".split())
@@ -141,6 +158,16 @@ def armar_indice(texto):
     return texto, f'<details class="article-toc"><summary>En esta nota</summary><ol>{items}</ol></details>'
 
 
+def busquedas(nota):
+    texto = sin_acentos(plano(nota["tarjeta"].partition("<h3>")[2]))
+    reglas = MARCAS + (SISTEMAS if sin_acentos(nota["tema"]) in TEMAS_DE_TALLER else [])
+    enlaces = "".join(
+        f'<a href="../catalogo.html?q={quote(consulta)}">{nombre}</a>'
+        for patron, nombre, consulta in reglas if re.search(patron, texto)
+    )
+    return f'<p class="article-parts"><span>Repuestos en el catálogo:</span>{enlaces}</p>' if enlaces else ""
+
+
 def aviso(nota, texto):
     titulo = plano(buscar(r"<h1[^>]*>(.*?)</h1>", texto, nota["href"]))
     url = SITIO + quote(nota["href"])
@@ -148,7 +175,8 @@ def aviso(nota, texto):
     compartir = quote(f"{titulo} {url}")
     return (
         '<aside class="article-cta" aria-label="Consultar por un repuesto"><div><strong>¿Buscás un repuesto para tu camión?</strong>'
-        "<p>Pasanos marca, modelo y la pieza que necesitás.</p></div>"
+        "<p>Pasanos marca, modelo y la pieza que necesitás.</p>"
+        f"{busquedas(nota)}</div>"
         '<div class="article-cta-actions">'
         f'<a class="btn btn-primary" href="https://wa.me/{WHATSAPP}?text={consulta}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>'
         '<a class="btn btn-secondary" href="../catalogo.html">Ver catálogo</a></div></aside>'
@@ -184,11 +212,12 @@ def actualizar_articulo(nota, notas, pie):
 
     texto, indice = armar_indice(texto)
     if indice:
-        texto = texto.replace('<div class="article-content">', bloque("indice", indice) + '<div class="article-content">', 1)
+        texto = texto.replace('<div class="article-content">', bloque("indice", '<div class="article-body">' + indice) + '<div class="article-content">', 1)
+        texto = texto.replace('<nav class="article-end"', bloque("cierre-indice", "</div>") + '<nav class="article-end"', 1)
     texto = texto.replace('<nav class="article-end"', bloque("aviso", aviso(nota, texto)) + '<nav class="article-end"', 1)
     antes, cierre, despues = texto.rpartition("</article>")
     texto = antes + bloque("relacionadas", seccion_relacionadas(nota, notas)) + cierre + despues
-    texto = texto.replace("</main>", "</main>" + bloque("pie", pie), 1)
+    texto = texto.replace("</main>", "</main>" + bloque("pie", pie + '<script src="../blog-articulo.js" defer></script>'), 1)
     texto = texto.replace("</head>", bloque("datos", metadatos(nota, texto)) + "</head>", 1)
     return guardar(ruta, texto)
 

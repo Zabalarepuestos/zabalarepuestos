@@ -20,17 +20,36 @@
         ['mercado', 'Mercado y novedades', []]
     ];
 
+    const BRANDS = [
+        ['mercedes', 'Mercedes-Benz', /\b(mercedes|actros|eactros\d*|atego|1114|1620)\b/],
+        ['scania', 'Scania', /\bscania\b/],
+        ['volvo', 'Volvo', /\bvolvo\b/],
+        ['iveco', 'Iveco', /\b(iveco|stralis)\b/],
+        ['ford', 'Ford', /\bford\b/],
+        ['volkswagen', 'Volkswagen', /\b(volkswagen|vw|constellation)\b/],
+        ['man', 'MAN', /\bman\b/],
+        ['daf', 'DAF', /\bdaf\b/],
+        ['renault', 'Renault', /\brenault\b/]
+    ];
+
     const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .toLowerCase().replace(/\s+/g, ' ').trim();
 
     const cards = Array.from(grid.querySelectorAll('.blog-card')).map(element => {
         const tag = normalize(element.querySelector('.blog-tag').textContent);
         const topic = TOPICS.find(item => item[2].includes(tag));
-        return { element, topic: topic ? topic[0] : 'mercado', text: normalize(element.textContent) };
+        const text = normalize(Array.from(element.querySelectorAll('.blog-tag, h3, p'), node => node.textContent).join(' '));
+        return {
+            element,
+            text,
+            topic: topic ? topic[0] : 'mercado',
+            brands: BRANDS.filter(item => item[2].test(text)).map(item => item[0])
+        };
     });
 
     const search = document.getElementById('blogSearch');
     const chips = document.getElementById('blogTopics');
+    const brandSelect = document.getElementById('blogBrand');
     const status = document.getElementById('blogStatus');
     const empty = document.getElementById('blogEmpty');
     const more = document.getElementById('blogMore');
@@ -39,6 +58,7 @@
 
     const params = new URLSearchParams(window.location.search);
     let topic = TOPICS.some(item => item[0] === params.get('tema')) ? params.get('tema') : '';
+    let brand = '';
     let limit = FIRST_PAGE;
     search.value = params.get('q') || '';
 
@@ -58,11 +78,20 @@
         if (count) addChip(value, label, count);
     });
 
+    BRANDS.forEach(([value, label]) => {
+        const count = cards.filter(card => card.brands.includes(value)).length;
+        if (count) brandSelect.append(new Option(`${label} (${count})`, value));
+    });
+    brandSelect.value = params.get('marca') || '';
+    if (brandSelect.selectedIndex < 0) brandSelect.value = '';
+    brand = brandSelect.value;
+
     function render() {
         const query = normalize(search.value);
         const words = query.split(' ').filter(Boolean);
-        const filtering = Boolean(topic || words.length);
+        const filtering = Boolean(topic || brand || words.length);
         const matches = cards.filter(card => (!topic || card.topic === topic) &&
+            (!brand || card.brands.includes(brand)) &&
             words.every(word => card.text.includes(word)) &&
             // Sin filtros, la nota destacada ya se ve arriba.
             (filtering || card.element.querySelector('a').getAttribute('href') !== featuredHref));
@@ -87,6 +116,7 @@
     function saveUrl() {
         const next = new URLSearchParams();
         if (topic) next.set('tema', topic);
+        if (brand) next.set('marca', brand);
         if (search.value.trim()) next.set('q', search.value.trim());
         const text = next.toString();
         try {
@@ -109,8 +139,12 @@
         update();
     });
     search.addEventListener('input', update);
+    brandSelect.addEventListener('change', () => {
+        brand = brandSelect.value;
+        update();
+    });
     document.getElementById('blogClear').addEventListener('click', () => {
-        topic = '';
+        topic = brand = brandSelect.value = '';
         search.value = '';
         update();
         search.focus();
