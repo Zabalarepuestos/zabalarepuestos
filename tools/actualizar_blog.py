@@ -70,6 +70,7 @@ def leer_notas(indice):
             "imagen": buscar(r'<img src="([^"]+)"', tarjeta, href),
             "tema": plano(buscar(r'class="blog-tag">(.*?)</span>', tarjeta, href)),
             "titulo": plano(buscar(r"<h3>(.*?)</h3>", tarjeta, href)),
+            "lectura": plano(buscar(r"<span>(Lectura de [^<]+)</span>", tarjeta, href)),
             "fecha": buscar(r'datetime="([^"]+)"', tarjeta, href),
         }
         nota["claves"] = palabras(nota["titulo"])
@@ -173,6 +174,13 @@ def actualizar_articulo(nota, notas, pie):
     texto = re.sub(r"<!-- blog:([\w-]+) -->.*?<!-- /blog:\1 -->", "", texto, flags=re.S)
     texto = re.sub(r'[ \t]*<meta property="(?:og:[\w:]+|article:published_time)" content="[^"]*">(?:\r?\n)?', "", texto)
     texto = re.sub(r"style\.css(\?v=\d+)?", f"style.css?v={VERSION_CSS}", texto)
+
+    texto, reemplazos = re.subn(
+        r'(<p class="article-update">.*?)(</p>)',
+        lambda m: m.group(1) + bloque("lectura", " · " + nota["lectura"].replace(" ", "&nbsp;")) + m.group(2),
+        texto, count=1, flags=re.S)
+    if not reemplazos:
+        raise SystemExit(f"Falta la fecha de publicación en {nota['href']}")
 
     texto, indice = armar_indice(texto)
     if indice:

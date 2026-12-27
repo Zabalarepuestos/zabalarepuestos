@@ -123,5 +123,6 @@
     });
 
     tools.hidden = false;
+    document.getElementById('blogSearchBox').hidden = false;
     render();
 })();
