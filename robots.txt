@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zaleasy.com/sitemap.xml
+Sitemap: https://zabalarepuestos.net/sitemap.xml

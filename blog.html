@@ -4,28 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Blog de Zabala Repuestos con noticias, guias y articulos sobre camiones, transporte pesado y mantenimiento.">
+    <meta name="description" content="Blog de Zabala Repuestos con noticias, guías y artículos sobre camiones, transporte pesado y mantenimiento.">
     <title>Blog | Zabala Repuestos</title>
     <link rel="icon" type="image/png" sizes="32x32" href="img/zabala-favicon-32.png?v=1">
     <link rel="apple-touch-icon" sizes="180x180" href="img/zabala-favicon-180.png?v=1">
-    <link rel="stylesheet" href="style.css?v=15">
+    <link rel="stylesheet" href="style.css?v=16">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <meta property="og:title" content="Blog | Zabala Repuestos">
-    <meta property="og:description" content="Noticias y articulos sobre camiones, transporte pesado y repuestos.">
-    <meta property="og:image" content="assets/blog/camion-ruta-patagonia-ilustrativa.webp">
+    <meta property="og:description" content="Noticias y artículos sobre camiones, transporte pesado y repuestos.">
+    <link rel="canonical" href="https://zabalarepuestos.net/blog.html">
+    <meta property="og:url" content="https://zabalarepuestos.net/blog.html">
+    <meta property="og:image" content="https://zabalarepuestos.net/assets/blog/camion-ruta-patagonia-ilustrativa.webp">
     <meta property="og:type" content="website">
 </head>
 
-<body>
+<body class="blog-index">
     <header class="main-header">
         <div class="container header-content">
             <a class="logo logo-link" href="index.html#inicio" aria-label="Zabala Repuestos, inicio">
                 <img src="img/camion_animado.png" id="truck-anim" class="truck-icon-header" alt="">
-                <h1>Zabala<span class="highlight">Repuestos</span></h1>
+                <span class="logo-wordmark">Zabala<span class="highlight">Repuestos</span></span>
             </a>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <button class="hamburger" id="hamburger" aria-label="Abrir menú">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -49,9 +51,9 @@
         <section class="blog-hero">
             <div class="container blog-hero-grid">
                 <div class="blog-hero-copy">
-                    <span class="blog-eyebrow">Noticias y guias para el transporte pesado</span>
-                    <h2>Blog Zabala Repuestos</h2>
-                    <p>Actualidad de camiones, cambios del sector, tecnologia y consejos para elegir repuestos con mejor criterio.</p>
+                    <span class="blog-eyebrow">Noticias y guías para el transporte pesado</span>
+                    <h1>Blog Zabala Repuestos</h1>
+                    <p>Actualidad de camiones, cambios del sector, tecnología y consejos para elegir repuestos con mejor criterio.</p>
                     <div class="blog-hero-actions">
                         <a href="catalogo.html" class="btn btn-primary">Buscar repuestos</a>
                         <a href="cotizar.html" class="btn btn-secondary">Consultar una pieza</a>
@@ -67,7 +69,15 @@
                     <span>Últimos artículos</span>
                     <h2>Historias y actualidad para transportistas</h2>
                 </div>
-                <div class="blog-grid">
+                <div class="blog-tools" id="blogTools" hidden>
+                    <label class="blog-search">
+                        <span>Buscar en el blog</span>
+                        <input type="search" id="blogSearch" placeholder="Ej.: embrague, Scania, frenos" autocomplete="off">
+                    </label>
+                    <div class="blog-topics" id="blogTopics" role="group" aria-label="Filtrar por tema"></div>
+                    <p class="blog-status" id="blogStatus" role="status"></p>
+                </div>
+                <div class="blog-grid" id="blogGrid">
 <article class="blog-card"><a href="blog HTMLs/como-burbujas-perforan-motor-diesel-cavitacion.html"><img src="assets/blog/cavitacion-rotor-bomba-erosionado.webp" width="979" height="1104" loading="lazy" alt="Rotor de bomba de agua de fundición con los álabes comidos por la erosión y la corrosión"><div class="blog-card-body"><span class="blog-tag">Mantenimiento</span><h3>¿Cómo pueden unas burbujas perforar un motor diésel?</h3><p>La cavitación de camisas: cómo se forma, cómo detectarla y cómo prevenirla con el refrigerante correcto.</p><div class="blog-card-meta"><time datetime="2026-12-27">27 dic 2026</time><span aria-hidden="true">•</span><span>Lectura de 6 min</span></div></div></a></article>
 <article class="blog-card"><a href="blog HTMLs/por-que-camion-tiene-12-o-18-marchas.html"><img src="assets/blog/caja-18-marchas-pomo-eaton.webp" width="1200" height="943" loading="lazy" alt="Pomo de la palanca de cambios Eaton de un camión Kenworth"><div class="blog-card-body"><span class="blog-tag">Mantenimiento</span><h3>¿Por qué un camión tiene 12 o 18 marchas y un auto solo 5 o 6?</h3><p>Cómo se arma una caja de 18 con rango y splitter, y qué cuidados alargan su vida.</p><div class="blog-card-meta"><time datetime="2026-12-27">27 dic 2026</time><span aria-hidden="true">•</span><span>Lectura de 6 min</span></div></div></a></article>
 <article class="blog-card"><a href="blog HTMLs/error-sacar-12v-de-una-bateria-camion-24v.html"><img src="assets/blog/bateria-camion-24v.webp" width="1200" height="900" loading="lazy" alt="Batería de camión de 12 V y 185 Ah"><div class="blog-card-body"><span class="blog-tag">Mantenimiento</span><h3>El error de sacar 12 V de una sola batería en un camión de 24 V</h3><p>Por qué desbalancea las baterías y cuáles son las formas correctas de conectar un accesorio de 12 V.</p><div class="blog-card-meta"><time datetime="2026-12-27">27 dic 2026</time><span aria-hidden="true">•</span><span>Lectura de 5 min</span></div></div></a></article>
@@ -90,8 +100,6 @@
 <article class="blog-card"><a href="blog HTMLs/renault-magnum-cabina-elevada-piso-plano.html"><img src="assets/blog/renault-magnum-520-dxi-iaa.webp" width="1200" height="900" loading="lazy" alt="Tractor Renault Magnum 520 DXi gris oscuro exhibido en un salón, con su cabina alta y cuadrada"><div class="blog-card-body"><span class="blog-tag">Historia</span><h3>Renault Magnum: el camión que elevó la cabina para ganar un piso plano</h3><p>La cabina subió por encima del motor y el túnel desapareció: historia del AE y el Magnum.</p><div class="blog-card-meta"><time datetime="2026-11-29">29 nov 2026</time><span aria-hidden="true">•</span><span>Lectura de 7 min</span></div></div></a></article>
 <article class="blog-card"><a href="blog HTMLs/berliet-t100-camion-gigante-sahara.html"><img src="assets/blog/berliet-t100-fondation-berliet.webp" width="1200" height="900" loading="lazy" alt="Berliet T100 color arena en el galpón de la Fondation Marius Berliet, con parrilla que dice 700 CV y neumáticos gigantes"><div class="blog-card-body"><span class="blog-tag">Historia</span><h3>Berliet T100: el camión gigante que conquistó el Sahara</h3><p>Cuatro ejemplares, un Cummins V12 de 700 CV y ruedas de 2,2 metros para cruzar las dunas.</p><div class="blog-card-meta"><time datetime="2026-11-29">29 nov 2026</time><span aria-hidden="true">•</span><span>Lectura de 8 min</span></div></div></a></article>
 <article class="blog-card"><a href="blog HTMLs/viaje-camion-buenos-aires-ushuaia-que-exige-la-ruta.html"><img src="assets/blog/camion-ruta-patagonia-ilustrativa.webp" width="1400" height="788" loading="lazy" alt="Camión de carga en una ruta de paisaje patagónico, imagen generada"><div class="blog-card-body"><span class="blog-tag">Rutas</span><h3>De Buenos Aires a Ushuaia en camión: lo que la ruta le exige a la máquina</h3><p>Una travesía ilustrativa por la Patagonia: preparación mecánica, viento, frontera, barcaza y llegada a la isla.</p><div class="blog-card-meta"><time datetime="2026-11-07">7 nov 2026</time><span aria-hidden="true">•</span><span>Lectura de 6 min</span></div></div></a></article>
-<article class="blog-card"><a href="blog HTMLs/camion-usado-15-senales-antes-de-comprar.html"><img src="assets/blog/taller-flotas-camiones-2026.webp" width="1400" height="788" loading="lazy" alt="Camiones en un taller durante una inspección de mantenimiento"><div class="blog-card-body"><span class="blog-tag">Guías</span><h3>Camión usado: 15 señales para revisar antes de comprar</h3><p>Quince controles para mirar más allá del precio: estado mecánico, historial, estructura y documentación argentina.</p><div class="blog-card-meta"><time datetime="2026-11-07">7 nov 2026</time><span aria-hidden="true">•</span><span>Lectura de 6 min</span></div></div></a></article>
-<article class="blog-card"><a href="blog HTMLs/como-se-recupera-un-camion-clasico-argentino-del-taller-a-la-ruta.html"><img src="assets/blog/camion-1114-argentina-grua.webp" width="1400" height="788" loading="lazy" alt="Mercedes-Benz 1114 azul conservado como camión grúa en Argentina"><div class="blog-card-body"><span class="blog-tag">Historia</span><h3>Del taller a la ruta: cómo se recupera un camión clásico argentino</h3><p>Un caso ilustrativo para entender el trabajo invisible detrás de un camión clásico que vuelve a circular.</p><div class="blog-card-meta"><time datetime="2026-11-07">7 nov 2026</time><span aria-hidden="true">•</span><span>Lectura de 6 min</span></div></div></a></article>
 <article class="blog-card"><a href="blog HTMLs/por-que-se-rompe-siempre-la-misma-pieza-diagnostico-camion.html"><img src="assets/blog/turbo-camion-componentes-taller.webp" width="1400" height="788" loading="lazy" alt="Mecánico revisando componentes sobre una mesa de taller"><div class="blog-card-body"><span class="blog-tag">Taller</span><h3>¿Por qué se rompe siempre la misma pieza? La falla puede estar en otro lado</h3><p>Tres casos de taller para pasar de cambiar piezas a encontrar por qué fallan: rodamientos, correas y soportes.</p><div class="blog-card-meta"><time datetime="2026-11-07">7 nov 2026</time><span aria-hidden="true">•</span><span>Lectura de 6 min</span></div></div></a></article>
 <article class="blog-card"><a href="blog HTMLs/perkins-latinoamerica-por-que-sus-motores-se-ganaron-tanta-lealtad.html"><img src="assets/blog/perkins-ford-f100-mar-del-plata.webp" width="1400" height="932" loading="lazy" alt="Compartimiento de motor de una Ford F-100 de colección con la identificación Perkins en Mar del Plata"><div class="blog-card-body"><span class="blog-tag">Historia</span><h3>Perkins en Latinoamérica: por qué sus motores se ganaron tanta lealtad</h3><p>Producción regional, motores versátiles y una red de talleres ayudan a explicar una reputación que cruzó generaciones.</p><div class="blog-card-meta"><time datetime="2026-10-31">31 oct 2026</time><span aria-hidden="true">•</span><span>Lectura de 8 min</span></div></div></a></article>
 <article class="blog-card"><a href="blog HTMLs/de-las-bicicletas-a-los-camiones-origen-de-scania.html"><img src="assets/blog/scania-vabis-camion-1919.webp" width="1400" height="1316" loading="lazy" alt="Camión Scania-Vabis CLc de 1919 conservado en el museo de Scania en Suecia"><div class="blog-card-body"><span class="blog-tag">Historia</span><h3>De las bicicletas a los camiones: cómo nació la leyenda Scania</h3><p>Una fábrica de bicicletas y otra de vagones se cruzaron en 1911. Así empezó el camino hacia los camiones Scania.</p><div class="blog-card-meta"><time datetime="2026-10-31">31 oct 2026</time><span aria-hidden="true">•</span><span>Lectura de 8 min</span></div></div></a></article>
@@ -105,7 +113,7 @@
 <article class="blog-card"><a href="blog HTMLs/camion-mas-vendido-argentina-cada-ano-2020-2025.html"><img src="assets/blog/iveco-tector-170e-oficial.webp" width="1400" height="866" loading="lazy" alt="IVECO Tector azul de carga en una fotografía oficial de la marca"><div class="blog-card-body"><span class="blog-tag">Mercado</span><h3>El camión más vendido de Argentina en cada año: 2020 a 2025</h3><p>El Tector 170E lideró cinco años seguidos; el Stralis tomó la punta en 2025 por solo 18 unidades.</p><div class="blog-card-meta"><time datetime="2026-10-21">21 oct 2026</time><span aria-hidden="true">•</span><span>Lectura de 9 min</span></div></div></a></article>
 <article class="blog-card"><a href="blog HTMLs/cinco-camiones-mas-futuristas-2026.html"><img src="assets/blog/mercedes-nextgenh2-2026.webp" width="1400" height="788" loading="lazy" alt="Mercedes-Benz NextGenH2 Truck plateado con semirremolque circulando en una ruta"><div class="blog-card-body"><span class="blog-tag">Tecnología</span><h3>Los 5 camiones más futuristas de 2026: qué prometen y qué ya es real</h3><p>Hidrógeno, carga ultrarrápida y conducción autónoma: cinco proyectos que están cambiando el transporte pesado.</p><div class="blog-card-meta"><time datetime="2026-10-17">17 oct 2026</time><span aria-hidden="true">•</span><span>Lectura de 9 min</span></div></div></a></article>
 <article class="blog-card"><a href="blog HTMLs/que-significa-6x4-camion-diferencias-4x2-6x2.html"><img src="assets/blog/configuraciones-camion-6x4-portada.webp" width="1672" height="941" loading="lazy" alt="Ilustración realista de un camión volcador de tres ejes en una cantera"><div class="blog-card-body"><span class="blog-tag">Guías</span><h3>¿Qué significa 6×4 en un camión? Diferencias con 4×2 y 6×2</h3><p>Tres configuraciones, dos preguntas clave: cuántos ejes tiene el camión y cuántos reciben tracción.</p><div class="blog-card-meta"><time datetime="2026-10-15">15 oct 2026</time><span aria-hidden="true">•</span><span>Lectura de 8 min</span></div></div></a></article>
-<article class="blog-card"><a href="blog HTMLs/cinco-camiones-mas-utilizados-historia-argentina.html"><img src="assets/blog/historia-mercedes-benz-1114-realista.png" width="1672" height="941" loading="lazy" alt="Recreación realista de un Mercedes-Benz L 1114 rojo con caja de carga y lona"><div class="blog-card-body"><span class="blog-tag">Historia</span><h3>Cinco camiones muy utilizados que marcaron la historia argentina</h3><p>1114, L 1620, Cargo 1722, Tector y Constellation: cinco nombres que acompañaron el transporte argentino.</p><div class="blog-card-meta"><time datetime="2026-10-11">11 oct 2026</time><span aria-hidden="true">•</span><span>Lectura de 10 min</span></div></div></a></article>
+<article class="blog-card"><a href="blog HTMLs/cinco-camiones-mas-utilizados-historia-argentina.html"><img src="assets/blog/historia-mercedes-benz-1114-realista.webp" width="1672" height="941" loading="lazy" alt="Recreación realista de un Mercedes-Benz L 1114 rojo con caja de carga y lona"><div class="blog-card-body"><span class="blog-tag">Historia</span><h3>Cinco camiones muy utilizados que marcaron la historia argentina</h3><p>1114, L 1620, Cargo 1722, Tector y Constellation: cinco nombres que acompañaron el transporte argentino.</p><div class="blog-card-meta"><time datetime="2026-10-11">11 oct 2026</time><span aria-hidden="true">•</span><span>Lectura de 10 min</span></div></div></a></article>
 <article class="blog-card"><a href="blog HTMLs/como-cambiar-turbo-camion-guia-completa.html"><img src="assets/blog/como-cambiar-turbo-camion.webp" width="1400" height="788" loading="lazy" alt="Turbocompresor de camión sobre un banco de taller con un vehículo pesado al fondo"><div class="blog-card-body"><span class="blog-tag">Mantenimiento</span><h3>Cómo cambiar el turbo de un camión: diagnóstico, montaje y primer arranque</h3><p>Una guía práctica para diagnosticar la falla, instalar el turbo correcto y verificarlo antes de volver a la ruta.</p><div class="blog-card-meta"><time datetime="2026-10-11">11 oct 2026</time><span aria-hidden="true">•</span><span>Lectura de 8 min</span></div></div></a></article>
 <article class="blog-card"><a href="blog HTMLs/shacman-x6000-l3000-regreso-argentina-octubre-2026.html"><img src="assets/blog/shacman-x6000-argentina-octubre-2026.webp" width="1400" height="788" loading="lazy" alt="Tractora Shacman X6000 plateada con semirremolque blanco"><div class="blog-card-body"><span class="blog-tag">Argentina</span><h3>Shacman vuelve a Argentina con los camiones X6000 y L3000</h3><p>El X6000 y el L3000 amplían la oferta local para larga distancia y distribución.</p><div class="blog-card-meta"><time datetime="2026-10-08">8 oct 2026</time><span aria-hidden="true">•</span><span>Lectura de 5 min</span></div></div></a></article>
 <article class="blog-card"><a href="blog HTMLs/mercedes-actros-reining-29-camiones-europa-octubre-2026.html"><img src="assets/blog/actros-reining-flota-octubre-2026.webp" width="1400" height="788" loading="lazy" alt="Camiones Mercedes-Benz Actros de la empresa Reining en una instalación logística"><div class="blog-card-body"><span class="blog-tag">Flotas</span><h3>Reining suma 29 Actros y prueba su primer eActros 600 en transporte de volumen</h3><p>Una flota de 325 unidades adapta chasis y carrocerías a cada carga, con un primer eActros 600.</p><div class="blog-card-meta"><time datetime="2026-10-08">8 oct 2026</time><span aria-hidden="true">•</span><span>Lectura de 5 min</span></div></div></a></article>
@@ -441,7 +449,7 @@
                     </article>
                     <article class="blog-card">
                         <a href="blog HTMLs/historia-mercedes-benz-1114.html">
-                            <img src="assets/blog/historia-mercedes-benz-1114-realista.png" width="1672" height="941" loading="lazy" alt="Recreación de un Mercedes-Benz L 1114 de carga de los años setenta">
+                            <img src="assets/blog/historia-mercedes-benz-1114-realista.webp" width="1672" height="941" loading="lazy" alt="Recreación de un Mercedes-Benz L 1114 de carga de los años setenta">
                             <div class="blog-card-body">
                                 <span class="blog-tag">Historia</span>
                                 <h3>Mercedes-Benz 1114: historia de un camión argentino inolvidable</h3>
@@ -452,7 +460,7 @@
                     </article>
                     <article class="blog-card">
                         <a href="blog HTMLs/mercado-pesados-argentina-2026.html">
-                            <img src="assets/blog/mercado-pesados-argentina-2026-realista.png" alt="Camion pesado moderno en ruta y centro logistico">
+                            <img src="assets/blog/mercado-pesados-argentina-2026-realista.webp" alt="Camión pesado moderno en ruta y centro logístico">
                             <div class="blog-card-body">
                                 <span class="blog-tag">Mercado</span>
                                 <h3>El mercado de camiones pesados se mueve con nuevas señales</h3>
@@ -463,27 +471,32 @@
                     </article>
                     <article class="blog-card">
                         <a href="blog HTMLs/nuevas-reglas-transporte-pesado-2026.html">
-                            <img src="assets/blog/normativa-camiones-2026-realista.png" alt="Camion largo en zona de medicion logistica">
+                            <img src="assets/blog/normativa-camiones-2026-realista.webp" alt="Camión largo en zona de medición logística">
                             <div class="blog-card-body">
                                 <span class="blog-tag">Normativa</span>
-                                <h3>Nuevas reglas para camiones: que cambia para el transporte pesado</h3>
-                                <p>Mas configuraciones, cambios de dimensiones y el impacto en mantenimiento y uso diario.</p>
+                                <h3>Nuevas reglas para camiones: qué cambia para el transporte pesado</h3>
+                                <p>Más configuraciones, cambios de dimensiones y el impacto en mantenimiento y uso diario.</p>
                                 <div class="blog-card-meta"><time datetime="2026-08-26">26 ago 2026</time><span aria-hidden="true">•</span><span>Lectura de 5 min</span></div>
                             </div>
                         </a>
                     </article>
                     <article class="blog-card">
                         <a href="blog HTMLs/camiones-electricos-hidrogeno-mantenimiento.html">
-                            <img src="assets/blog/camiones-nuevas-tecnologias-realista.png" alt="Camion electrico moderno dentro de taller">
+                            <img src="assets/blog/camiones-nuevas-tecnologias-realista.webp" alt="Camión eléctrico moderno dentro de taller">
                             <div class="blog-card-body">
-                                <span class="blog-tag">Tecnologia</span>
-                                <h3>Electricos e hidrogeno: la tecnologia pesada empieza a acelerar</h3>
-                                <p>Que se viene para flotas, talleres y casas de repuestos ante camiones de nueva generacion.</p>
+                                <span class="blog-tag">Tecnología</span>
+                                <h3>Eléctricos e hidrógeno: la tecnología pesada empieza a acelerar</h3>
+                                <p>Qué se viene para flotas, talleres y casas de repuestos ante camiones de nueva generación.</p>
                                 <div class="blog-card-meta"><time datetime="2026-08-26">26 ago 2026</time><span aria-hidden="true">•</span><span>Lectura de 6 min</span></div>
                             </div>
                         </a>
                     </article>
                 </div>
+                <div class="blog-empty" id="blogEmpty" hidden>
+                    <p>No encontramos notas con esa búsqueda.</p>
+                    <button type="button" class="btn btn-secondary" id="blogClear">Ver todas las notas</button>
+                </div>
+                <button type="button" class="btn btn-secondary blog-more" id="blogMore" hidden>Ver más notas</button>
             </div>
         </section>
     </main>
@@ -533,6 +546,7 @@
     </footer>
 
     <script src="main.js"></script>
+    <script src="blog-filtros.js"></script>
 </body>
 
 </html>

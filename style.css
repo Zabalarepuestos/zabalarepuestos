@@ -2539,7 +2539,7 @@ body {
     padding: 138px 0 86px;
     background:
         linear-gradient(135deg, rgba(5, 12, 23, 0.98), rgba(12, 43, 75, 0.95) 54%, rgba(9, 108, 176, 0.9)),
-        url("assets/blog/mercado-pesados-argentina-2026-realista.png") center / cover;
+        url("assets/blog/mercado-pesados-argentina-2026-realista.webp") center / cover;
 }
 
 .blog-hero::before {
@@ -2578,7 +2578,7 @@ body {
     letter-spacing: 0.04em;
 }
 
-.blog-hero-copy h2 {
+.blog-hero-copy h1 {
     margin: 1rem 0;
     color: #ffffff;
     font-size: clamp(2.4rem, 5vw, 4.8rem);
@@ -2821,6 +2821,7 @@ body {
     border-color: var(--primary-color);
 }
 
+.blog-index .logo-wordmark,
 .article-document .logo-wordmark {
     color: #fff;
     font-size: 1.5rem;
@@ -3292,7 +3293,7 @@ body {
         padding: 112px 0 56px;
     }
 
-    .blog-hero-copy h2 {
+    .blog-hero-copy h1 {
         font-size: 2.65rem;
     }
 
@@ -3364,5 +3365,221 @@ body {
     .blog-card-body h3,
     .blog-card-body p {
         min-height: 0;
+    }
+}
+
+/* Blog: buscador y temas */
+.blog-index [hidden] {
+    display: none !important;
+}
+
+.blog-tools {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.blog-search span {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: #c7ddf5;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.blog-search input {
+    width: min(100%, 460px);
+    min-height: 48px;
+    padding: 0.6rem 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    color-scheme: dark;
+    font: inherit;
+}
+
+.blog-search input::placeholder {
+    color: var(--text-muted);
+}
+
+.blog-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.blog-topics button {
+    min-height: 44px;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    border-radius: 999px;
+    background: rgba(11, 111, 189, 0.12);
+    color: #bfdbfe;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.blog-topics button span {
+    opacity: 0.75;
+}
+
+.blog-topics button:hover {
+    border-color: rgba(56, 189, 248, 0.75);
+}
+
+.blog-topics button[aria-pressed="true"] {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: #ffffff;
+}
+
+.blog-status {
+    min-height: 1.6em;
+    color: #a8c0da;
+    font-size: 0.875rem;
+}
+
+.blog-empty {
+    padding: 2rem 0;
+    color: #c7ddf5;
+}
+
+.blog-empty .btn {
+    margin-top: 1rem;
+}
+
+.blog-empty .btn,
+.blog-more {
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.blog-more {
+    display: block;
+    margin: 2rem auto 0;
+}
+
+.blog-index a:focus-visible,
+.blog-index button:focus-visible,
+.blog-index input:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+/* Artículos: índice, consulta y notas relacionadas */
+.article-shell .article-cover {
+    max-height: 600px;
+    object-fit: cover;
+}
+
+.article-toc,
+.article-cta,
+.article-share {
+    width: min(100%, 760px);
+    margin: 0 auto;
+}
+
+.article-toc,
+.article-cta {
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 8px;
+    background: rgba(15, 35, 60, 0.72);
+}
+
+.article-toc summary {
+    min-height: 48px;
+    padding: 0.7rem 1rem;
+    color: #7dd3fc;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.article-toc ol {
+    margin: 0;
+    padding: 0 1rem 0.75rem 2.5rem;
+    color: var(--text-muted);
+}
+
+.article-toc a {
+    display: block;
+    padding: 0.4rem 0;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.article-toc a:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.article-content h2 {
+    scroll-margin-top: 100px;
+}
+
+.article-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem;
+}
+
+.article-cta strong {
+    color: var(--text-color);
+    font-size: 1.125rem;
+}
+
+.article-cta p {
+    color: var(--text-muted);
+}
+
+.article-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.article-share a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent-color);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-underline-offset: 4px;
+}
+
+.article-more {
+    margin-top: 1.5rem;
+}
+
+.article-more > h2 {
+    margin-bottom: 1.25rem;
+    color: var(--text-color);
+    font-size: 1.5rem;
+}
+
+@media (max-width: 980px) {
+    .article-more .blog-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .article-cta-actions {
+        width: 100%;
+    }
+
+    .article-cta-actions .btn {
+        flex: 1 1 100%;
+        text-align: center;
     }
 }
