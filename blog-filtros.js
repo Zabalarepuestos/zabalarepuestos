@@ -6,6 +6,8 @@
     if (!grid || !tools) return;
 
     const PAGE_SIZE = 12;
+    // La primera tarjeta ocupa dos lugares: con 11 se completan las filas.
+    const FIRST_PAGE = PAGE_SIZE - 1;
     // Cada tema del filtro agrupa las etiquetas que llevan las tarjetas.
     const TOPICS = [
         ['mantenimiento', 'Mantenimiento', ['mantenimiento', 'guia', 'guias', 'taller', 'motores', 'posventa']],
@@ -37,7 +39,7 @@
 
     const params = new URLSearchParams(window.location.search);
     let topic = TOPICS.some(item => item[0] === params.get('tema')) ? params.get('tema') : '';
-    let limit = PAGE_SIZE;
+    let limit = FIRST_PAGE;
     search.value = params.get('q') || '';
 
     const addChip = (value, label, count) => {
@@ -66,7 +68,10 @@
             (filtering || card.element.querySelector('a').getAttribute('href') !== featuredHref));
         const visible = new Set(matches.slice(0, limit));
 
-        cards.forEach(card => { card.element.hidden = !visible.has(card); });
+        cards.forEach(card => {
+            card.element.hidden = !visible.has(card);
+            card.element.classList.toggle('blog-card-wide', matches.length > 2 && card === matches[0]);
+        });
         chips.querySelectorAll('button').forEach(button => {
             button.setAttribute('aria-pressed', String(button.dataset.topic === topic));
         });
@@ -92,7 +97,7 @@
     }
 
     function update() {
-        limit = PAGE_SIZE;
+        limit = FIRST_PAGE;
         render();
         saveUrl();
     }

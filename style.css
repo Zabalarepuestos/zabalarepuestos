@@ -3583,3 +3583,296 @@ body {
         text-align: center;
     }
 }
+
+/* Blog: portada con foto, nota destacada y tarjetas */
+.blog-index .blog-hero {
+    min-height: 600px;
+    padding: 150px 0 190px;
+    background: #071120;
+}
+
+.blog-index .blog-hero::before {
+    inset: 0 0 0 auto;
+    width: 72%;
+    background:
+        linear-gradient(90deg, #071120 0%, rgba(7, 17, 32, 0.72) 22%, rgba(7, 17, 32, 0.08) 55%),
+        linear-gradient(0deg, #08111f 2%, rgba(8, 17, 31, 0) 45%),
+        url("assets/blog/mercado-pesados-argentina-2026-realista.webp") 20% 55% / cover;
+}
+
+.blog-index .blog-hero-grid {
+    grid-template-columns: minmax(0, 560px);
+}
+
+.blog-index .blog-hero-copy h1 {
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+    letter-spacing: -0.03em;
+}
+
+.blog-featured-wrap {
+    position: relative;
+    z-index: 2;
+    margin-top: -130px;
+}
+
+.blog-index .blog-featured-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    max-width: none;
+    border-radius: 14px;
+    border-color: rgba(56, 189, 248, 0.32);
+}
+
+.blog-index .blog-featured-card img {
+    height: 100%;
+    min-height: 360px;
+    max-height: 420px;
+}
+
+.blog-index .blog-featured-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.4rem, 3vw, 2.6rem);
+}
+
+.blog-index .blog-featured-body h3 {
+    margin: 1rem 0 0.8rem;
+    font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+}
+
+.blog-index .blog-featured-body .blog-tag {
+    background: var(--primary-color);
+    color: #ffffff;
+}
+
+.blog-index .blog-featured-body .blog-card-cta {
+    justify-content: flex-start;
+    margin-top: 1.4rem;
+}
+
+.blog-card-cta > span {
+    margin-left: 0.4rem;
+    transition: transform 0.25s ease;
+}
+
+.blog-featured-card:hover .blog-card-cta > span {
+    transform: translateX(5px);
+}
+
+.blog-index main {
+    background: #08111f;
+}
+
+.blog-index .blog-section-heading {
+    display: block;
+}
+
+.blog-index .blog-section-heading h2 {
+    margin-top: 0.8rem;
+    letter-spacing: -0.02em;
+}
+
+.blog-card {
+    position: relative;
+    border-radius: 12px;
+}
+
+.blog-card a {
+    position: relative;
+    overflow: hidden;
+}
+
+.blog-card img,
+.blog-featured-card img {
+    transition: transform 0.5s ease;
+}
+
+.blog-card:hover img,
+.blog-featured-card:hover img {
+    transform: scale(1.04);
+}
+
+.blog-card-body {
+    position: relative;
+    background: #0d182a;
+}
+
+.blog-card-body h3 {
+    font-size: 1.14rem;
+    letter-spacing: -0.01em;
+}
+
+/* La etiqueta queda montada sobre el borde de la foto. */
+.blog-card-body .blog-tag {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(-1.25rem - 13px);
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    background: #12305a;
+    color: #dbeafe;
+}
+
+.blog-card-body::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-color), rgba(0, 212, 255, 0.5), transparent);
+}
+
+@media (min-width: 641px) {
+    .blog-card-wide {
+        grid-column: span 2;
+    }
+
+    .blog-card-wide img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        aspect-ratio: auto;
+    }
+
+    .blog-card-wide a {
+        min-height: 380px;
+        justify-content: flex-end;
+    }
+
+    .blog-card-wide .blog-card-body {
+        flex: 0 0 auto;
+        padding: 7rem 1.75rem 1.6rem;
+        background: linear-gradient(0deg, rgba(5, 12, 23, 0.97) 35%, rgba(5, 12, 23, 0.8) 65%, rgba(5, 12, 23, 0));
+    }
+
+    .blog-card-wide .blog-card-body::before {
+        display: none;
+    }
+
+    .blog-card-wide .blog-tag {
+        margin-top: 0;
+    }
+
+    .blog-card-wide h3 {
+        min-height: 0;
+        font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+    }
+
+    .blog-card-wide p {
+        min-height: 0;
+        color: #d3e0ef;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 980px) {
+    .blog-index .blog-hero::before {
+        opacity: 0.55;
+    }
+
+    .blog-index .logo-wordmark {
+        font-size: 1.1rem;
+    }
+
+    .blog-index .main-nav a {
+        padding-inline: 0.4rem;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .blog-index .blog-hero {
+        min-height: 0;
+        padding: 330px 0 100px;
+    }
+
+    .blog-index .blog-hero::before {
+        inset: 64px 0 auto;
+        width: 100%;
+        height: 330px;
+        background:
+            linear-gradient(0deg, #071120 0%, rgba(7, 17, 32, 0.1) 55%),
+            url("assets/blog/mercado-pesados-argentina-2026-realista.webp") 22% 60% / cover;
+    }
+
+    .blog-featured-wrap {
+        margin-top: -60px;
+    }
+
+    .blog-index .blog-featured-card {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-index .blog-featured-card img {
+        height: auto;
+        min-height: 0;
+    }
+}
+
+/* Artículos: más jerarquía en la lectura */
+.article-page {
+    background: radial-gradient(900px 480px at 50% 0, rgba(0, 98, 204, 0.24), transparent);
+}
+
+.article-header h1 {
+    letter-spacing: -0.025em;
+}
+
+.article-header > p:not(.article-update) {
+    color: #c7ddf5;
+}
+
+.article-shell .article-cover {
+    border-radius: 14px;
+}
+
+.article-content > p:first-child {
+    color: #dbe7f5;
+    font-size: 1.25rem;
+    line-height: 1.7;
+}
+
+.article-content h2 {
+    margin-top: 2.75rem;
+    padding-left: 0.9rem;
+    border-left: 4px solid var(--primary-color);
+    font-size: 1.65rem;
+    letter-spacing: -0.015em;
+}
+
+.article-content li::marker {
+    color: #38bdf8;
+}
+
+.article-facts > div {
+    border-top: 3px solid var(--primary-color);
+}
+
+.article-cta {
+    background: linear-gradient(120deg, #0b3a75, #0d2340);
+}
+
+@media (max-width: 640px) {
+    .article-content > p:first-child {
+        font-size: 1.125rem;
+    }
+
+    .article-content h2 {
+        font-size: 1.4rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blog-card,
+    .blog-card img,
+    .blog-featured-card,
+    .blog-featured-card img,
+    .blog-card-cta > span {
+        transition: none;
+    }
+
+    .blog-card:hover img,
+    .blog-featured-card:hover img {
+        transform: none;
+    }
+}
