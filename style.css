@@ -3570,7 +3570,7 @@ body {
 
 @media (max-width: 980px) {
     .article-more .blog-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
@@ -3585,10 +3585,10 @@ body {
     }
 }
 
-/* Blog: portada con foto, nota destacada y tarjetas */
+/* Blog: portada tipo revista */
 .blog-index .blog-hero {
-    min-height: 600px;
-    padding: 150px 0 190px;
+    min-height: 0;
+    padding: 128px 0 210px;
     background: #071120;
 }
 
@@ -3597,51 +3597,101 @@ body {
     width: 72%;
     background:
         linear-gradient(90deg, #071120 0%, rgba(7, 17, 32, 0.72) 22%, rgba(7, 17, 32, 0.08) 55%),
-        linear-gradient(0deg, #08111f 2%, rgba(8, 17, 31, 0) 45%),
-        url("assets/blog/mercado-pesados-argentina-2026-realista.webp") 20% 55% / cover;
+        linear-gradient(0deg, #08111f 2%, rgba(8, 17, 31, 0) 55%),
+        url("assets/blog/mercado-pesados-argentina-2026-realista.webp") 20% 38% / cover;
 }
 
 .blog-index .blog-hero-grid {
-    grid-template-columns: minmax(0, 560px);
+    grid-template-columns: minmax(0, 760px);
 }
 
 .blog-index .blog-hero-copy h1 {
-    font-size: clamp(2.6rem, 5vw, 4.4rem);
-    letter-spacing: -0.03em;
+    margin: 0 0 0.9rem;
+    font-size: clamp(2.6rem, 4.6vw, 3.7rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+}
+
+.blog-index .blog-hero-copy p {
+    max-width: 520px;
+}
+
+.blog-index .blog-hero-actions {
+    margin-top: 1.4rem;
 }
 
 .blog-featured-wrap {
     position: relative;
     z-index: 2;
-    margin-top: -130px;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-auto-rows: 270px;
+    gap: 1rem;
+    margin-top: -160px;
+}
+
+.blog-index .blog-featured-card,
+.blog-cover-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    max-width: none;
+    overflow: hidden;
+    border: 0;
+    border-radius: 16px;
+    background: #101827;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    color: #ffffff;
+    text-decoration: none;
 }
 
 .blog-index .blog-featured-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    max-width: none;
-    border-radius: 14px;
-    border-color: rgba(56, 189, 248, 0.32);
+    grid-row: span 2;
 }
 
-.blog-index .blog-featured-card img {
-    height: 0;
-    min-height: 100%;
+.blog-index .blog-featured-card:hover {
+    transform: none;
+}
+
+.blog-index .blog-featured-card img,
+.blog-cover-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     aspect-ratio: auto;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.blog-index .blog-featured-body,
+.blog-cover-card > span {
+    position: relative;
+    display: block;
+    flex: 0 0 auto;
+    background: linear-gradient(0deg, rgba(4, 10, 20, 0.94) 25%, rgba(4, 10, 20, 0.66) 62%, rgba(4, 10, 20, 0));
 }
 
 .blog-index .blog-featured-body {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: clamp(1.4rem, 3vw, 2.6rem);
+    padding: 5rem 2rem 1.7rem;
+}
+
+.blog-cover-card > span {
+    padding: 4.5rem 1.25rem 1.2rem;
 }
 
 .blog-index .blog-featured-body h3 {
-    margin: 1rem 0 0.8rem;
-    font-size: clamp(1.5rem, 2.5vw, 2.1rem);
-    line-height: 1.18;
-    letter-spacing: -0.02em;
+    max-width: 21em;
+    margin: 0.8rem 0 0.6rem;
+    font-size: clamp(1.6rem, 2.9vw, 2.35rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+}
+
+/* La bajada taparía la foto: se lee al entrar a la nota. */
+.blog-index .blog-featured-body p {
+    display: none;
 }
 
 .blog-index .blog-featured-body .blog-tag {
@@ -3650,17 +3700,35 @@ body {
 }
 
 .blog-index .blog-featured-body .blog-card-cta {
-    justify-content: flex-start;
-    margin-top: 1.4rem;
+    display: none;
 }
 
-.blog-card-cta > span {
-    margin-left: 0.4rem;
-    transition: transform 0.25s ease;
+.blog-cover-card strong {
+    display: block;
+    font-size: 1.2rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
 }
 
-.blog-featured-card:hover .blog-card-cta > span {
-    transform: translateX(5px);
+.blog-cover-card small {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #7dd3fc;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.blog-cover-card:hover strong,
+.blog-featured-card:hover h3,
+.blog-card:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.blog-cover-card:hover img {
+    transform: scale(1.04);
 }
 
 .blog-index main {
@@ -3677,94 +3745,69 @@ body {
     letter-spacing: -0.02em;
 }
 
-.blog-card {
-    position: relative;
-    border-radius: 12px;
+/* Tarjetas sin caja: la foto y el título hacen el trabajo. */
+.blog-grid {
+    gap: 2.75rem 1.75rem;
+}
+
+.blog-card,
+.blog-card:hover {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
 }
 
 .blog-card a {
-    position: relative;
-    overflow: hidden;
+    display: block;
 }
 
-.blog-card img,
-.blog-featured-card img {
-    transition: transform 0.5s ease;
+.blog-card img {
+    aspect-ratio: 3 / 2;
+    border-radius: 14px;
+    transition: filter 0.25s ease;
 }
 
-.blog-card:hover img,
+.blog-card:hover img {
+    filter: brightness(1.12);
+}
+
 .blog-featured-card:hover img {
-    transform: scale(1.04);
+    transform: scale(1.03);
 }
 
 .blog-card-body {
-    position: relative;
-    background: #0d182a;
+    display: block;
+    padding: 1rem 0 0;
+}
+
+.blog-card-body .blog-tag {
+    min-height: 0;
+    padding: 0;
+    background: none;
+    color: var(--tema, #7dd3fc);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .blog-card-body h3 {
-    font-size: 1.14rem;
-    letter-spacing: -0.01em;
+    min-height: 0;
+    margin: 0.35rem 0 0.5rem;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
 }
 
-/* La etiqueta queda montada sobre el borde de la foto. */
-.blog-card-body .blog-tag {
-    position: relative;
-    z-index: 1;
-    margin-top: calc(-1.25rem - 13px);
-    border: 1px solid rgba(125, 211, 252, 0.35);
-    background: #12305a;
-    color: #dbeafe;
+.blog-card-body p {
+    min-height: 0;
 }
 
-.blog-card-body::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 2px;
-    background: linear-gradient(90deg, var(--primary-color), rgba(0, 212, 255, 0.5), transparent);
-}
-
-@media (min-width: 641px) {
-    .blog-card-wide {
-        grid-column: span 2;
-    }
-
-    .blog-card-wide img {
-        position: absolute;
-        inset: 0;
-        height: 100%;
-        aspect-ratio: auto;
-    }
-
-    .blog-card-wide a {
-        min-height: 380px;
-        justify-content: flex-end;
-    }
-
-    .blog-card-wide .blog-card-body {
-        flex: 0 0 auto;
-        padding: 7rem 1.75rem 1.6rem;
-        background: linear-gradient(0deg, rgba(5, 12, 23, 0.97) 35%, rgba(5, 12, 23, 0.8) 65%, rgba(5, 12, 23, 0));
-    }
-
-    .blog-card-wide .blog-card-body::before {
-        display: none;
-    }
-
-    .blog-card-wide .blog-tag {
-        margin-top: 0;
-    }
-
-    .blog-card-wide h3 {
-        min-height: 0;
-        font-size: clamp(1.4rem, 2.2vw, 1.8rem);
-    }
-
-    .blog-card-wide p {
-        min-height: 0;
-        color: #d3e0ef;
-    }
+.blog-card-body .blog-card-meta {
+    margin-top: 0.3rem;
+    font-weight: 500;
 }
 
 @media (min-width: 761px) and (max-width: 980px) {
@@ -3780,45 +3823,135 @@ body {
         padding-inline: 0.4rem;
         font-size: 0.8rem;
     }
+
+    .blog-featured-wrap {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 440px 230px;
+    }
+
+    .blog-index .blog-featured-card {
+        grid-row: auto;
+        grid-column: 1 / -1;
+    }
 }
 
 @media (max-width: 760px) {
     .blog-index .blog-hero {
-        min-height: 0;
-        padding: 330px 0 100px;
+        padding: 240px 0 90px;
     }
 
     .blog-index .blog-hero::before {
         inset: 64px 0 auto;
         width: 100%;
-        height: 330px;
+        height: 250px;
         background:
-            linear-gradient(0deg, #071120 0%, rgba(7, 17, 32, 0.1) 55%),
+            linear-gradient(0deg, #071120 0%, rgba(7, 17, 32, 0.1) 60%),
             url("assets/blog/mercado-pesados-argentina-2026-realista.webp") 22% 60% / cover;
     }
 
     .blog-featured-wrap {
-        margin-top: -60px;
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+        margin-top: -58px;
+        padding-inline: 1rem;
     }
 
     .blog-index .blog-featured-card {
-        grid-template-columns: 1fr;
+        grid-row: auto;
+        min-height: 430px;
     }
 
-    .blog-index .blog-featured-card img {
-        height: auto;
-        min-height: 0;
-        aspect-ratio: 16 / 9;
+    .blog-index .blog-featured-body {
+        padding: 4.5rem 1.25rem 1.3rem;
+    }
+
+    .blog-cover-card {
+        min-height: 230px;
+    }
+
+    /* Listado compacto: la primera nota grande y el resto en filas. */
+    .blog-index .blog-grid,
+    .article-more .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 1.4rem;
+    }
+
+    .blog-card:not(.blog-card-wide) a {
+        display: grid;
+        grid-template-columns: 124px minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start;
+    }
+
+    .blog-card:not(.blog-card-wide) img {
+        aspect-ratio: 1;
+        border-radius: 12px;
+    }
+
+    .blog-card:not(.blog-card-wide) .blog-card-body {
+        padding: 0;
+    }
+
+    .blog-card:not(.blog-card-wide) h3 {
+        margin: 0.15rem 0 0.3rem;
+        font-size: 1.06rem;
+    }
+
+    .blog-card:not(.blog-card-wide) p,
+    .blog-card:not(.blog-card-wide) .blog-card-meta > span {
+        display: none;
     }
 }
 
 /* Artículos: más jerarquía en la lectura */
 .article-page {
-    background: radial-gradient(900px 480px at 50% 0, rgba(0, 98, 204, 0.24), transparent);
+    background: linear-gradient(180deg, #0b3a75, rgba(11, 58, 117, 0) 620px);
+}
+
+.article-shell {
+    max-width: 1200px;
+}
+
+/* Los pasos numerados se leen igual que el resto del texto. */
+.article-content ol {
+    margin: 0 0 1.5rem;
+    padding-left: 1.6rem;
+    color: var(--text-muted);
+    font-size: 1.125rem;
+    line-height: 1.8;
+}
+
+/* En pantallas anchas el título y la foto se ven juntos, sin bajar. */
+@media (min-width: 981px) {
+    .article-shell {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        column-gap: 3.5rem;
+    }
+
+    .article-shell > * {
+        grid-column: 1 / -1;
+    }
+
+    .article-shell > .article-header {
+        grid-column: 1;
+        align-self: center;
+    }
+
+    .article-shell > .article-cover-figure {
+        grid-column: 2;
+        align-self: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .article-shell > .article-cover-figure .article-cover {
+        max-height: 480px;
+    }
 }
 
 .article-header h1 {
-    letter-spacing: -0.025em;
+    font-size: clamp(1.9rem, 3.5vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
 }
 
 .article-header > p:not(.article-update) {
@@ -3866,69 +3999,80 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .blog-card,
     .blog-card img,
-    .blog-featured-card,
-    .blog-featured-card img,
-    .blog-card-cta > span {
+    .blog-index .blog-featured-card img,
+    .blog-cover-card img {
         transition: none;
     }
 
-    .blog-card:hover img,
+    .blog-cover-card:hover img,
     .blog-featured-card:hover img {
         transform: none;
     }
 }
 
-/* Blog: guías según la falla */
+/* Blog: guías según la falla, en una franja azul */
 .blog-guides {
-    padding-top: 4rem;
+    margin-top: 4.5rem;
+    padding: 4rem 0;
+    background: linear-gradient(115deg, #0a4fa3, #0062cc 55%, #0a78d6);
+}
+
+.blog-guides > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 2rem 4rem;
+    align-items: center;
 }
 
 .blog-guides h2 {
     color: #ffffff;
-    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    font-size: clamp(2rem, 3.4vw, 2.9rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
 }
 
-.blog-guides > p {
-    margin: 0.5rem 0 1.4rem;
-    color: #b8c9dd;
+.blog-guides p {
+    margin-top: 0.9rem;
+    color: #ffffff;
+    font-size: 1.08rem;
 }
 
 .blog-guides ul {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.9rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
     list-style: none;
 }
 
-.blog-guides a {
+.blog-guides li a {
     display: flex;
     align-items: center;
     gap: 0.9rem;
     height: 100%;
-    min-height: 76px;
-    padding: 0.9rem 1.1rem;
-    border: 1px solid rgba(56, 189, 248, 0.25);
+    min-height: 72px;
+    padding: 0.8rem 1.1rem;
     border-radius: 12px;
-    background: rgba(15, 35, 60, 0.72);
-    color: #ffffff;
-    font-weight: 600;
-    line-height: 1.35;
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 700;
+    line-height: 1.3;
     text-decoration: none;
-    transition: border-color 0.25s ease, background 0.25s ease;
+    transition: background 0.25s ease;
 }
 
-.blog-guides a:hover {
-    border-color: rgba(56, 189, 248, 0.75);
-    background: #12305a;
+.blog-guides li a:hover {
+    background: #d9ecff;
 }
 
 .blog-guides svg {
     flex: 0 0 auto;
-    color: #38bdf8;
+    color: var(--primary-color);
+}
+
+.blog-index .blog-guides a:focus-visible {
+    outline-color: #0f172a;
 }
 
 .blog-index .blog-list-section {
@@ -3948,18 +4092,23 @@ body {
 
 @media (max-width: 760px) {
     .blog-guides {
-        padding-top: 3rem;
+        margin-top: 3rem;
+        padding: 3rem 0;
+    }
+
+    .blog-guides > .container {
+        grid-template-columns: 1fr;
     }
 
     .blog-guides ul {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.7rem;
     }
 
-    .blog-guides a {
+    .blog-guides li a {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.6rem;
+        padding: 0.9rem;
         font-size: 0.95rem;
     }
 
@@ -4125,7 +4274,7 @@ body {
     .article-body {
         grid-template-columns: 220px 760px;
         gap: 40px;
-        margin-left: -120px;
+        margin-left: -64px;
     }
 
     .article-body .article-toc {
@@ -4144,13 +4293,9 @@ body {
     }
 }
 
-.blog-index .blog-featured-body {
-    min-height: 400px;
-}
-
 /* Blog: colecciones */
 .blog-collections {
-    padding-top: 3.5rem;
+    padding-top: 4.5rem;
 }
 
 .blog-collections h2 {
@@ -4176,22 +4321,20 @@ body {
     position: relative;
     display: block;
     overflow: hidden;
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 12px;
+    border-radius: 16px;
     color: #ffffff;
     text-decoration: none;
 }
 
-.blog-collections a:hover,
 .blog-collections a[aria-current] {
-    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px #38bdf8;
 }
 
 .blog-collections img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
     transition: transform 0.5s ease;
 }
@@ -4209,8 +4352,9 @@ body {
 
 .blog-collections strong {
     display: block;
-    font-size: 1.2rem;
-    line-height: 1.25;
+    font-size: 1.45rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
 }
 
 .blog-collections small {
@@ -4256,8 +4400,7 @@ body {
 .blog-index [data-topic="flotas"] { --tema: #4ade80; }
 .blog-index [data-topic="mercado"] { --tema: #fb923c; }
 
-.blog-topics button:not([data-topic=""])::before,
-.blog-card[data-topic] .blog-tag::before {
+.blog-topics button:not([data-topic=""])::before {
     content: "";
     display: inline-block;
     width: 8px;
@@ -4300,10 +4443,6 @@ body {
 }
 
 @media (min-width: 981px) {
-    .blog-guides ul {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
     .blog-index .footer-grid,
     .article-document .footer-grid {
         grid-template-columns: 1.3fr 0.8fr 1.2fr 1.1fr;
@@ -4312,7 +4451,10 @@ body {
 }
 
 @media (max-width: 980px) {
-    .blog-guides ul,
+    .blog-guides > .container {
+        grid-template-columns: 1fr;
+    }
+
     .blog-collections ul {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -4323,10 +4465,6 @@ body {
 }
 
 @media (max-width: 760px) {
-    .blog-index .blog-featured-body {
-        min-height: 0;
-    }
-
     .blog-collections {
         padding-top: 3rem;
     }
@@ -4352,7 +4490,7 @@ body {
     }
 
     .blog-collections img {
-        aspect-ratio: 1;
+        aspect-ratio: 4 / 5;
     }
 }
 

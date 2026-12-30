@@ -6,8 +6,6 @@
     if (!grid || !tools) return;
 
     const PAGE_SIZE = 12;
-    // La primera tarjeta ocupa dos lugares: con 11 se completan las filas.
-    const FIRST_PAGE = PAGE_SIZE - 1;
     // Cada tema del filtro agrupa las etiquetas que llevan las tarjetas.
     const TOPICS = [
         ['mantenimiento', 'Mantenimiento', ['mantenimiento', 'guia', 'guias', 'taller', 'motores', 'posventa']],
@@ -56,8 +54,7 @@
     const status = document.getElementById('blogStatus');
     const empty = document.getElementById('blogEmpty');
     const more = document.getElementById('blogMore');
-    const featured = document.querySelector('.blog-featured-card');
-    const featuredHref = featured ? featured.getAttribute('href') : '';
+    const coverHrefs = new Set(Array.from(document.querySelectorAll('.blog-featured-wrap a'), link => link.getAttribute('href')));
 
     const params = new URLSearchParams(window.location.search);
     let topic = TOPICS.some(item => item[0] === params.get('tema')) ? params.get('tema') : '';
@@ -68,7 +65,7 @@
     ]));
     const collectionClear = document.getElementById('blogCollection');
     let collection = collections.has(params.get('coleccion')) ? params.get('coleccion') : '';
-    let limit = FIRST_PAGE;
+    let limit = PAGE_SIZE;
     search.value = params.get('q') || '';
 
     const addChip = (value, label, count) => {
@@ -103,18 +100,18 @@
             (!collection || collections.get(collection).slugs.has(card.slug)) &&
             (!brand || card.brands.includes(brand)) &&
             words.every(word => card.text.includes(word)) &&
-            // Sin filtros, la nota destacada ya se ve arriba.
-            (filtering || card.element.querySelector('a').getAttribute('href') !== featuredHref));
+            // Sin filtros, las notas de la portada ya se ven arriba.
+            (filtering || !coverHrefs.has(card.element.querySelector('a').getAttribute('href'))));
         const visible = new Set(matches.slice(0, limit));
 
         cards.forEach(card => {
             card.element.hidden = !visible.has(card);
-            card.element.classList.toggle('blog-card-wide', matches.length > 2 && card === matches[0]);
+            card.element.classList.toggle('blog-card-wide', card === matches[0]);
         });
         chips.querySelectorAll('button').forEach(button => {
             button.setAttribute('aria-pressed', String(!collection && button.dataset.topic === topic));
         });
-        const above = filtering || matches.length === cards.length ? 0 : 1;
+        const above = filtering ? 0 : cards.length - matches.length;
         const total = matches.length + above;
         status.textContent = matches.length
             ? `Mostrando ${visible.size + above} de ${total} ${total === 1 ? 'nota' : 'notas'}` : '';
@@ -144,7 +141,7 @@
     }
 
     function update() {
-        limit = FIRST_PAGE;
+        limit = PAGE_SIZE;
         render();
         saveUrl();
     }

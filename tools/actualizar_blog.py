@@ -4,6 +4,7 @@
 
 Toma la lista de blog.html y, en cada artículo, regenera el índice, el aviso de
 consulta, las notas relacionadas, el pie y los datos para Google y redes.
+En blog.html pone las dos notas más nuevas al lado de la destacada.
 También rehace sitemap.xml. Se puede correr todas las veces que haga falta.
 """
 import html
@@ -18,7 +19,7 @@ from urllib.parse import quote
 RAIZ = Path(__file__).resolve().parent.parent
 SITIO = "https://zabalarepuestos.net/"
 WHATSAPP = "5492645859764"
-VERSION_CSS = "17"
+VERSION_CSS = "18"
 PAGINAS = ["", "blog.html", "catalogo.html", "nosotros.html", "cotizar.html"]
 # Búsquedas del catálogo que se ofrecen al pie: (palabras en la nota, texto, búsqueda).
 MARCAS = [
@@ -235,6 +236,17 @@ def actualizar_articulo(nota, notas, pie):
     return guardar(ruta, texto)
 
 
+def portada(indice, notas):
+    """Las dos notas más nuevas que acompañan a la destacada."""
+    destacada = buscar(r'class="blog-featured-card" href="([^"]+)"', indice, "la nota destacada")
+    enlaces = []
+    for n in [n for n in notas if n["href"] != destacada][:2]:
+        enlaces.append(f'<a class="blog-cover-card" href="{n["href"]}"><img src="{n["imagen"]}" alt="">'
+                       f'<span><small>{html.escape(n["tema"])}</small><strong>{html.escape(n["titulo"])}</strong></span></a>')
+    return re.sub(r"<!-- blog:portada -->.*?<!-- /blog:portada -->",
+                  lambda _: bloque("portada", "".join(enlaces)), indice, flags=re.S)
+
+
 def main():
     indice = leer(RAIZ / "blog.html")
     todas = leer_notas(indice)
@@ -248,6 +260,8 @@ def main():
             print("AVISO: el archivo existe pero no figura en blog.html:", archivo.name)
     if not notas:
         sys.exit("No se encontraron notas en blog.html")
+
+    guardar(RAIZ / "blog.html", portada(indice, notas))
 
     pie = buscar(r'(<footer class="main-footer">.*?</footer>)', indice, "blog.html")
     pie = re.sub(r'href="(?!https?:|#)', 'href="../', pie)
