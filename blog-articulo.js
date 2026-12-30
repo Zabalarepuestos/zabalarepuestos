@@ -15,6 +15,20 @@
         });
     }
 
+    const copy = document.querySelector('[data-copiar]');
+    if (copy && navigator.clipboard) {
+        copy.hidden = false;
+        copy.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(copy.dataset.copiar);
+                copy.textContent = 'Enlace copiado';
+            } catch {
+                copy.textContent = 'No se pudo copiar';
+            }
+            window.setTimeout(() => { copy.textContent = 'Copiar enlace'; }, 2500);
+        });
+    }
+
     const toc = document.querySelector('.article-toc');
     if (!toc) return;
 

@@ -8,6 +8,7 @@ También rehace sitemap.xml. Se puede correr todas las veces que haga falta.
 """
 import html
 import json
+import math
 import re
 import sys
 import unicodedata
@@ -17,7 +18,7 @@ from urllib.parse import quote
 RAIZ = Path(__file__).resolve().parent.parent
 SITIO = "https://zabalarepuestos.net/"
 WHATSAPP = "5492645859764"
-VERSION_CSS = "16"
+VERSION_CSS = "17"
 PAGINAS = ["", "blog.html", "catalogo.html", "nosotros.html", "cotizar.html"]
 # Búsquedas del catálogo que se ofrecen al pie: (palabras en la nota, texto, búsqueda).
 MARCAS = [
@@ -38,7 +39,7 @@ SISTEMAS = [
 TEMAS_DE_TALLER = {"mantenimiento", "taller", "guia"}
 VACIAS = set("""a al como con cual cuando de del desde donde el en entre era es esta este esto fue
 ha hasta la las lo los mas no o para pero por porque que se si sin sobre su sus un una uno y ya
-camion camiones 2026 historia argentina nuevo nueva dos tres cinco""".split())
+camion camiones 2026 historia argentina nuevo nueva dos tres cinco nacio tenia puede vehiculos""".split())
 
 
 def leer(ruta):
@@ -88,16 +89,26 @@ def leer_notas(indice):
             "tema": plano(buscar(r'class="blog-tag">(.*?)</span>', tarjeta, href)),
             "titulo": plano(buscar(r"<h3>(.*?)</h3>", tarjeta, href)),
             "lectura": plano(buscar(r"<span>(Lectura de [^<]+)</span>", tarjeta, href)),
+            "texto": plano(buscar(r"<p>(.*?)</p>", tarjeta, href)),
             "fecha": buscar(r'datetime="([^"]+)"', tarjeta, href),
         }
         nota["claves"] = palabras(nota["titulo"])
+        nota["claves_texto"] = palabras(nota["texto"])
         notas.append(nota)
     return notas
 
 
 def relacionadas(nota, notas):
+    # Una palabra que aparece en pocas notas dice más que una repetida en muchas.
+    def peso(palabra):
+        return math.log(len(notas) / sum(palabra in n["claves"] or palabra in n["claves_texto"] for n in notas))
+
     def puntaje(otra):
-        return 2 * len(nota["claves"] & otra["claves"]) + 3 * (sin_acentos(nota["tema"]) == sin_acentos(otra["tema"]))
+        propias = nota["claves"] | nota["claves_texto"]
+        ajenas = otra["claves"] | otra["claves_texto"]
+        titulo = nota["claves"] & otra["claves"]
+        comunes = sum(peso(p) * (2 if p in titulo else 1) for p in sorted(propias & ajenas))
+        return comunes + 3 * (sin_acentos(nota["tema"]) == sin_acentos(otra["tema"]))
 
     otras = [n for n in notas if n is not nota]
     return sorted(otras, key=lambda n: (puntaje(n), n["fecha"]), reverse=True)[:3]
@@ -180,7 +191,9 @@ def aviso(nota, texto):
         '<div class="article-cta-actions">'
         f'<a class="btn btn-primary" href="https://wa.me/{WHATSAPP}?text={consulta}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>'
         '<a class="btn btn-secondary" href="../catalogo.html">Ver catálogo</a></div></aside>'
-        f'<p class="article-share"><a href="https://wa.me/?text={compartir}" target="_blank" rel="noopener noreferrer">Compartir esta nota por WhatsApp</a></p>'
+        f'<p class="article-share"><span>Compartir:</span><a href="https://wa.me/?text={compartir}" target="_blank" rel="noopener noreferrer">WhatsApp</a>'
+        f'<a href="https://www.facebook.com/sharer/sharer.php?u={quote(url, safe="")}" target="_blank" rel="noopener noreferrer">Facebook</a>'
+        f'<button type="button" data-copiar="{url}" hidden>Copiar enlace</button></p>'
     )
 
 
@@ -217,7 +230,7 @@ def actualizar_articulo(nota, notas, pie):
     texto = texto.replace('<nav class="article-end"', bloque("aviso", aviso(nota, texto)) + '<nav class="article-end"', 1)
     antes, cierre, despues = texto.rpartition("</article>")
     texto = antes + bloque("relacionadas", seccion_relacionadas(nota, notas)) + cierre + despues
-    texto = texto.replace("</main>", "</main>" + bloque("pie", pie + '<script src="../blog-articulo.js" defer></script>'), 1)
+    texto = texto.replace("</main>", "</main>" + bloque("pie", pie + '<script src="../blog-articulo.js?v=2" defer></script>'), 1)
     texto = texto.replace("</head>", bloque("datos", metadatos(nota, texto)) + "</head>", 1)
     return guardar(ruta, texto)
 

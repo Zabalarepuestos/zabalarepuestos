@@ -39,10 +39,13 @@
         const tag = normalize(element.querySelector('.blog-tag').textContent);
         const topic = TOPICS.find(item => item[2].includes(tag));
         const text = normalize(Array.from(element.querySelectorAll('.blog-tag, h3, p'), node => node.textContent).join(' '));
+        const name = topic ? topic[0] : 'mercado';
+        element.dataset.topic = name;
         return {
             element,
             text,
-            topic: topic ? topic[0] : 'mercado',
+            slug: element.querySelector('a').getAttribute('href').split('/').pop().replace('.html', ''),
+            topic: name,
             brands: BRANDS.filter(item => item[2].test(text)).map(item => item[0])
         };
     });
@@ -59,6 +62,12 @@
     const params = new URLSearchParams(window.location.search);
     let topic = TOPICS.some(item => item[0] === params.get('tema')) ? params.get('tema') : '';
     let brand = '';
+    const collections = new Map(Array.from(document.querySelectorAll('[data-coleccion]'), link => [
+        link.dataset.coleccion,
+        { link, title: link.querySelector('strong').textContent, slugs: new Set(link.dataset.notas.split(' ')) }
+    ]));
+    const collectionClear = document.getElementById('blogCollection');
+    let collection = collections.has(params.get('coleccion')) ? params.get('coleccion') : '';
     let limit = FIRST_PAGE;
     search.value = params.get('q') || '';
 
@@ -89,8 +98,9 @@
     function render() {
         const query = normalize(search.value);
         const words = query.split(' ').filter(Boolean);
-        const filtering = Boolean(topic || brand || words.length);
+        const filtering = Boolean(topic || brand || collection || words.length);
         const matches = cards.filter(card => (!topic || card.topic === topic) &&
+            (!collection || collections.get(collection).slugs.has(card.slug)) &&
             (!brand || card.brands.includes(brand)) &&
             words.every(word => card.text.includes(word)) &&
             // Sin filtros, la nota destacada ya se ve arriba.
@@ -102,12 +112,18 @@
             card.element.classList.toggle('blog-card-wide', matches.length > 2 && card === matches[0]);
         });
         chips.querySelectorAll('button').forEach(button => {
-            button.setAttribute('aria-pressed', String(button.dataset.topic === topic));
+            button.setAttribute('aria-pressed', String(!collection && button.dataset.topic === topic));
         });
         const above = filtering || matches.length === cards.length ? 0 : 1;
         const total = matches.length + above;
         status.textContent = matches.length
             ? `Mostrando ${visible.size + above} de ${total} ${total === 1 ? 'nota' : 'notas'}` : '';
+        collectionClear.hidden = !collection;
+        collectionClear.textContent = collection ? `Colección: ${collections.get(collection).title} ×` : '';
+        collections.forEach((item, key) => {
+            if (key === collection) item.link.setAttribute('aria-current', 'true');
+            else item.link.removeAttribute('aria-current');
+        });
         empty.hidden = matches.length > 0;
         more.hidden = visible.size >= matches.length;
         return matches;
@@ -116,6 +132,7 @@
     function saveUrl() {
         const next = new URLSearchParams();
         if (topic) next.set('tema', topic);
+        if (collection) next.set('coleccion', collection);
         if (brand) next.set('marca', brand);
         if (search.value.trim()) next.set('q', search.value.trim());
         const text = next.toString();
@@ -136,6 +153,7 @@
         const button = event.target.closest('button');
         if (!button) return;
         topic = button.dataset.topic;
+        collection = '';
         update();
     });
     search.addEventListener('input', update);
@@ -144,10 +162,25 @@
         update();
     });
     document.getElementById('blogClear').addEventListener('click', () => {
-        topic = brand = brandSelect.value = '';
+        topic = brand = collection = brandSelect.value = '';
         search.value = '';
         update();
         search.focus();
+    });
+    collections.forEach((item, key) => {
+        item.link.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            topic = brand = brandSelect.value = search.value = '';
+            collection = key;
+            update();
+            document.getElementById('notas').scrollIntoView();
+        });
+    });
+    collectionClear.addEventListener('click', () => {
+        collection = '';
+        update();
+        search.focus({ preventScroll: true });
     });
     more.addEventListener('click', () => {
         const previous = limit;
