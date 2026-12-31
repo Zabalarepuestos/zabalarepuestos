@@ -6,6 +6,8 @@
     if (!grid || !tools) return;
 
     const PAGE_SIZE = 12;
+    // La primera nota ocupa una fila entera: con 10 quedan filas completas.
+    const FIRST_PAGE = 10;
     // Cada tema del filtro agrupa las etiquetas que llevan las tarjetas.
     const TOPICS = [
         ['mantenimiento', 'Mantenimiento', ['mantenimiento', 'guia', 'guias', 'taller', 'motores', 'posventa']],
@@ -65,7 +67,7 @@
     ]));
     const collectionClear = document.getElementById('blogCollection');
     let collection = collections.has(params.get('coleccion')) ? params.get('coleccion') : '';
-    let limit = PAGE_SIZE;
+    let limit = FIRST_PAGE;
     search.value = params.get('q') || '';
 
     const addChip = (value, label, count) => {
@@ -141,7 +143,7 @@
     }
 
     function update() {
-        limit = PAGE_SIZE;
+        limit = FIRST_PAGE;
         render();
         saveUrl();
     }
@@ -185,6 +187,25 @@
         const next = render()[previous];
         if (next) next.element.querySelector('a').focus({ preventScroll: true });
     });
+
+    const timeline = document.getElementById('blogTimeline');
+    const timelineButtons = document.getElementById('blogTimelineButtons');
+    if (timeline && timelineButtons) {
+        const buttons = timelineButtons.querySelectorAll('button');
+        const sync = () => {
+            const end = timeline.scrollWidth - timeline.clientWidth;
+            buttons[0].disabled = timeline.scrollLeft < 5;
+            buttons[1].disabled = timeline.scrollLeft > end - 5;
+        };
+        timelineButtons.addEventListener('click', event => {
+            const button = event.target.closest('button');
+            if (button) timeline.scrollBy({ left: Number(button.dataset.paso) * timeline.clientWidth * 0.7 });
+        });
+        timeline.addEventListener('scroll', sync, { passive: true });
+        window.addEventListener('resize', sync);
+        timelineButtons.hidden = false;
+        sync();
+    }
 
     tools.hidden = false;
     document.getElementById('blogSearchBox').hidden = false;

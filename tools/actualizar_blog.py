@@ -19,7 +19,7 @@ from urllib.parse import quote
 RAIZ = Path(__file__).resolve().parent.parent
 SITIO = "https://zabalarepuestos.net/"
 WHATSAPP = "5492645859764"
-VERSION_CSS = "18"
+VERSION_CSS = "19"
 PAGINAS = ["", "blog.html", "catalogo.html", "nosotros.html", "cotizar.html"]
 # Búsquedas del catálogo que se ofrecen al pie: (palabras en la nota, texto, búsqueda).
 MARCAS = [
@@ -243,6 +243,7 @@ def portada(indice, notas):
     for n in [n for n in notas if n["href"] != destacada][:2]:
         enlaces.append(f'<a class="blog-cover-card" href="{n["href"]}"><img src="{n["imagen"]}" alt="">'
                        f'<span><small>{html.escape(n["tema"])}</small><strong>{html.escape(n["titulo"])}</strong></span></a>')
+    indice = re.sub(r"style\.css\?v=\d+", f"style.css?v={VERSION_CSS}", indice)
     return re.sub(r"<!-- blog:portada -->.*?<!-- /blog:portada -->",
                   lambda _: bloque("portada", "".join(enlaces)), indice, flags=re.S)
 
