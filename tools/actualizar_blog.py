@@ -19,7 +19,7 @@ from urllib.parse import quote
 RAIZ = Path(__file__).resolve().parent.parent
 SITIO = "https://zabalarepuestos.net/"
 WHATSAPP = "5492645859764"
-VERSION_CSS = "19"
+VERSION_CSS = "20"
 PAGINAS = ["", "blog.html", "catalogo.html", "nosotros.html", "cotizar.html"]
 # Búsquedas del catálogo que se ofrecen al pie: (palabras en la nota, texto, búsqueda).
 MARCAS = [
@@ -229,8 +229,10 @@ def actualizar_articulo(nota, notas, pie):
         texto = texto.replace('<div class="article-content">', bloque("indice", '<div class="article-body">' + indice) + '<div class="article-content">', 1)
         texto = texto.replace('<nav class="article-end"', bloque("cierre-indice", "</div>") + '<nav class="article-end"', 1)
     texto = texto.replace('<nav class="article-end"', bloque("aviso", aviso(nota, texto)) + '<nav class="article-end"', 1)
+    # La hoja clara de lectura va desde el audio hasta el final del texto.
+    texto = texto.replace('<section class="article-audio"', bloque("hoja", '<div class="article-sheet">') + '<section class="article-audio"', 1)
     antes, cierre, despues = texto.rpartition("</article>")
-    texto = antes + bloque("relacionadas", seccion_relacionadas(nota, notas)) + cierre + despues
+    texto = antes + bloque("cierre-hoja", "</div>") + bloque("relacionadas", seccion_relacionadas(nota, notas)) + cierre + despues
     texto = texto.replace("</main>", "</main>" + bloque("pie", pie + '<script src="../blog-articulo.js?v=2" defer></script>'), 1)
     texto = texto.replace("</head>", bloque("datos", metadatos(nota, texto)) + "</head>", 1)
     return guardar(ruta, texto)
